@@ -11,7 +11,7 @@ data class WorkflowRequest(
     val area: String,
     val steps: List<StepRequest>,
     val createdAt: Instant,
-    val receivedAt: Instant = Clock.systemUTC().instant()
+    val receivedAt: Instant = Clock.systemUTC().instant(),
 )
 
 data class StepRequest(

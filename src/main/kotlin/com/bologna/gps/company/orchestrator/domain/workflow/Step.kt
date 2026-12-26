@@ -1,7 +1,7 @@
 package com.bologna.gps.company.orchestrator.domain.workflow
 
-import com.bologna.gps.company.orchestrator.domain.enums.EventType
 import com.bologna.gps.company.orchestrator.domain.enums.EventStatus
+import com.bologna.gps.company.orchestrator.domain.enums.EventType
 import java.time.Clock
 import java.time.Instant
 

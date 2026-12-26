@@ -9,7 +9,7 @@ import tools.jackson.databind.ObjectMapper
 import java.time.Clock
 
 @Component
-class HttpSender: SendMessage {
+class HttpSender : SendMessage {
     override fun execute(message: StepMessageOutput): StepCallback? {
         // TODO: Implement logic
         return StepCallback(

@@ -8,11 +8,11 @@ import org.springframework.stereotype.Component
 
 @Component
 class SendMessageStrategy {
-    private val sendMessageMap: Map<Boolean, SendMessage> = mapOf(
-        true to SnsSender(),
-        false to HttpSender()
-    )
-    fun setTypeOfMessage(async: Boolean): SendMessage {
-        return sendMessageMap[async] ?: throw SendMessageStrategyException(async)
-    }
+    private val sendMessageMap: Map<Boolean, SendMessage> =
+        mapOf(
+            true to SnsSender(),
+            false to HttpSender(),
+        )
+
+    fun setTypeOfMessage(async: Boolean): SendMessage = sendMessageMap[async] ?: throw SendMessageStrategyException(async)
 }

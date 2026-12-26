@@ -7,10 +7,9 @@ import org.springframework.stereotype.Component
 
 @Component
 class StepStrategy(
-    private val stepUseCases: List<StepExecutionUseCase<*, *, *>>
+    private val stepUseCases: List<StepExecutionUseCase<*, *, *>>,
 ) {
-    fun findStepUseCaseByEventType(eventType: EventType): StepExecutionUseCase<*, *, *> {
-        return stepUseCases.firstOrNull { it.findStepOperation(eventType) }
+    fun findStepUseCaseByEventType(eventType: EventType): StepExecutionUseCase<*, *, *> =
+        stepUseCases.firstOrNull { it.findStepOperation(eventType) }
             ?: throw StepStrategyNotFoundException(eventType.name)
-    }
 }

@@ -8,20 +8,17 @@ import org.springframework.web.bind.annotation.RestControllerAdvice
 
 @RestControllerAdvice
 class ControllerAdvice {
-
     @ExceptionHandler(DomainException::class)
-    fun handleDomainException(domainException: DomainException): ProblemDetail {
-        return ProblemDetail.forStatusAndDetail(
+    fun handleDomainException(domainException: DomainException): ProblemDetail =
+        ProblemDetail.forStatusAndDetail(
             HttpStatus.BAD_REQUEST,
-            domainException.messageKey
+            domainException.messageKey,
         )
-    }
 
     @ExceptionHandler(Exception::class)
-    fun handleException(exception: Exception): ProblemDetail {
-        return ProblemDetail.forStatusAndDetail(
+    fun handleException(exception: Exception): ProblemDetail =
+        ProblemDetail.forStatusAndDetail(
             HttpStatus.INTERNAL_SERVER_ERROR,
-            exception.message ?: "Internal server error"
+            exception.message ?: "Internal server error",
         )
-    }
 }

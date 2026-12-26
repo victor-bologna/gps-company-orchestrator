@@ -14,13 +14,13 @@ data class FinanceAuxiliaryInfo(
     val creditParty: Party? = null,
     val debitParty: Party? = null,
     val transactionCode: String? = null,
-    val currency: String? = null
+    val currency: String? = null,
 )
 
 data class Party(
     val documentId: String,
     val checkingAccount: String,
-    val ispb: String
+    val ispb: String,
 )
 
 data class FinanceOutput(
@@ -28,5 +28,5 @@ data class FinanceOutput(
     val creditParty: Party,
     val debitParty: Party,
     val transactionCode: String,
-    val currency: String
+    val currency: String,
 )

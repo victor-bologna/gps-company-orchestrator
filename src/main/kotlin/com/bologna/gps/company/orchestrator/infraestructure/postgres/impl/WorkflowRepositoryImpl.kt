@@ -11,8 +11,8 @@ import tools.jackson.databind.ObjectMapper
 @Repository
 class WorkflowRepositoryImpl(
     private val workflowCrudRepository: WorkflowCrudRepository,
-    private val objectMapper: ObjectMapper
-): WorkflowRepository {
+    private val objectMapper: ObjectMapper,
+) : WorkflowRepository {
     override fun save(workflow: Workflow): Workflow {
         val workflowEntity = objectMapper.convertValue(workflow, WorkflowEntity::class.java)
         val savedEntity = workflowCrudRepository.save(workflowEntity)
@@ -31,7 +31,7 @@ class WorkflowRepositoryImpl(
 
     override fun updateStatus(
         workflowId: String,
-        status: EventStatus
+        status: EventStatus,
     ): Workflow? {
         val workflowEntity = workflowCrudRepository.findByWorkflowId(workflowId)
         return workflowEntity?.let { workflowEntity ->

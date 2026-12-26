@@ -1,6 +1,5 @@
 package com.bologna.gps.company.orchestrator.infraestructure.postgres.entities
 
-import com.bologna.gps.company.orchestrator.domain.enums.EventStatus
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType

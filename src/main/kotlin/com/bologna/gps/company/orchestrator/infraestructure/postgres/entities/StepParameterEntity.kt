@@ -1,6 +1,6 @@
 package com.bologna.gps.company.orchestrator.infraestructure.postgres.entities
 
-import com.bologna.gps.company.orchestrator.application.config.JsonNodeConverter
+import com.bologna.gps.company.orchestrator.application.config.ObjectMapperConfig
 import jakarta.persistence.Column
 import jakarta.persistence.Convert
 import jakarta.persistence.Entity
@@ -21,7 +21,7 @@ data class StepParameterEntity(
     val eventType: String,
     val product: String,
     val variant: String?,
-    @field:Convert(converter = JsonNodeConverter::class)
+    @field:Convert(converter = ObjectMapperConfig::class)
     @field:Column(columnDefinition = "text")
     val auxiliaryInfo: JsonNode,
     val createdAt: Instant,

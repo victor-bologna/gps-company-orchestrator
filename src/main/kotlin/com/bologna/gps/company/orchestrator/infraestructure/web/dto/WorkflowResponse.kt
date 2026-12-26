@@ -8,7 +8,7 @@ import java.time.Instant
 
 data class WorkflowResponse(
     val workflowOutputHeader: Map<String, String?>,
-    val workflowOutputBody: WorkflowOutputBody
+    val workflowOutputBody: WorkflowOutputBody,
 )
 
 data class WorkflowOutputBody(

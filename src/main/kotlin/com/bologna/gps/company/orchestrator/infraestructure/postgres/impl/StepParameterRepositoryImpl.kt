@@ -11,8 +11,8 @@ import tools.jackson.databind.ObjectMapper
 @Repository
 class StepParameterRepositoryImpl(
     private val stepParameterCrudRepository: StepParameterCrudRepository,
-    private val objectMapper: ObjectMapper
-): StepParameterRepository {
+    private val objectMapper: ObjectMapper,
+) : StepParameterRepository {
     override fun save(stepParameter: StepParameter): StepParameter {
         val stepParameterEntity = objectMapper.convertValue(stepParameter, StepParameterEntity::class.java)
         val savedEntity = stepParameterCrudRepository.save(stepParameterEntity)
@@ -23,14 +23,15 @@ class StepParameterRepositoryImpl(
         area: String,
         eventType: EventType,
         product: String,
-        variant: String?
+        variant: String?,
     ): StepParameter? {
-        val stepParameterEntity = stepParameterCrudRepository.findByAreaAndEventTypeAndProductAndVariant(
-            area = area,
-            eventType = eventType.name,
-            product = product,
-            variant = variant
-        )
+        val stepParameterEntity =
+            stepParameterCrudRepository.findByAreaAndEventTypeAndProductAndVariant(
+                area = area,
+                eventType = eventType.name,
+                product = product,
+                variant = variant,
+            )
         return stepParameterEntity?.let { objectMapper.convertValue(it, StepParameter::class.java) }
     }
 

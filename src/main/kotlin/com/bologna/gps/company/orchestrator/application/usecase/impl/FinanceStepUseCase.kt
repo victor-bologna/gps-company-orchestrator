@@ -14,22 +14,19 @@ import tools.jackson.databind.ObjectMapper
 class FinanceStepUseCase(
     stepParameterRepository: StepParameterRepository,
     stepContractRepository: StepContractRepository,
-    objectMapper: ObjectMapper
+    objectMapper: ObjectMapper,
 ) : StepExecutionUseCase<FinanceInput, FinanceAuxiliaryInfo, FinanceOutput>(
-    stepParameterRepository = stepParameterRepository,
-    stepContractRepository = stepContractRepository,
-    objectMapper = objectMapper,
-    inputClass = FinanceInput::class.java,
-    auxiliaryInfoClass = FinanceAuxiliaryInfo::class.java
-) {
-
-    override fun findStepOperation(eventType: EventType): Boolean {
-        return eventType == EventType.FINANCE
-    }
+        stepParameterRepository = stepParameterRepository,
+        stepContractRepository = stepContractRepository,
+        objectMapper = objectMapper,
+        inputClass = FinanceInput::class.java,
+        auxiliaryInfoClass = FinanceAuxiliaryInfo::class.java,
+    ) {
+    override fun findStepOperation(eventType: EventType): Boolean = eventType == EventType.FINANCE
 
     override fun buildDataOutput(
         input: FinanceInput,
-        auxiliaryInfo: FinanceAuxiliaryInfo
+        auxiliaryInfo: FinanceAuxiliaryInfo,
     ): FinanceOutput {
         val creditParty = requireNotNull(auxiliaryInfo.creditParty ?: input.creditParty) { "creditParty is required" }
         val debitParty = requireNotNull(auxiliaryInfo.debitParty ?: input.debitParty) { "debitParty is required" }
@@ -40,8 +37,7 @@ class FinanceStepUseCase(
             creditParty = creditParty,
             debitParty = debitParty,
             transactionCode = transactionCode,
-            currency = currency
+            currency = currency,
         )
     }
-
 }

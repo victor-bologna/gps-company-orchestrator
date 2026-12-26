@@ -8,6 +8,4 @@ enum class EventStatus {
     SYSTEM_ERROR,
 }
 
-fun EventStatus.isError(): Boolean {
-    return this == EventStatus.BUSINESS_ERROR || this == EventStatus.SYSTEM_ERROR
-}
+fun EventStatus.isError(): Boolean = this == EventStatus.BUSINESS_ERROR || this == EventStatus.SYSTEM_ERROR

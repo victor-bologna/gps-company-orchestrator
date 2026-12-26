@@ -11,7 +11,7 @@ import tools.jackson.databind.ObjectMapper
 class StepContractRepositoryImpl(
     private val stepContractCrudRepository: StepContractCrudRepository,
     private val objectMapper: ObjectMapper,
-): StepContractRepository {
+) : StepContractRepository {
     override fun save(stepContract: StepContract): StepContract {
         val stepContractEntity = objectMapper.convertValue(stepContract, StepContractEntity::class.java)
         val savedEntity = stepContractCrudRepository.save(stepContractEntity)

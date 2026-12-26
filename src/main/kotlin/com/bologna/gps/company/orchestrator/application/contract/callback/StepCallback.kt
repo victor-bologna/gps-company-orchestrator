@@ -18,5 +18,5 @@ data class StepCallback(
 data class StepError(
     val code: String,
     val message: String,
-    val retryable: Boolean = true
+    val retryable: Boolean = true,
 )

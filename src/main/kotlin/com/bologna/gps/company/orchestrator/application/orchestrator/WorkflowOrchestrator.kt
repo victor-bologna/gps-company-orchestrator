@@ -6,7 +6,6 @@ import com.bologna.gps.company.orchestrator.application.strategy.StepStrategy
 import com.bologna.gps.company.orchestrator.application.usecase.StepCallbackUseCase
 import com.bologna.gps.company.orchestrator.domain.enums.EventStatus
 import com.bologna.gps.company.orchestrator.domain.enums.isError
-import com.bologna.gps.company.orchestrator.domain.exceptions.DomainException
 import com.bologna.gps.company.orchestrator.domain.repository.StepContractRepository
 import com.bologna.gps.company.orchestrator.domain.repository.StepRepository
 import com.bologna.gps.company.orchestrator.domain.repository.WorkflowRepository
@@ -24,7 +23,7 @@ class WorkflowOrchestrator(
     private val stepContractRepository: StepContractRepository,
     private val stepStrategy: StepStrategy,
     private val sendMessageStrategy: SendMessageStrategy,
-    private val stepCallbackUseCase: StepCallbackUseCase
+    private val stepCallbackUseCase: StepCallbackUseCase,
 ) {
     fun execute(workflow: Workflow): WorkflowResponse {
         val workflow = workflow
@@ -36,12 +35,13 @@ class WorkflowOrchestrator(
                 return buildWorkflowResponse(workflow)
             }
             val stepMessageOutput = buildNextStep(nextStep, workflow)
-            nextStep = stepRepository.save(
-                nextStep.copy(
-                    status = EventStatus.IN_PROGRESS,
-                    sentAt = stepMessageOutput.stepOutput.sentAt
+            nextStep =
+                stepRepository.save(
+                    nextStep.copy(
+                        status = EventStatus.IN_PROGRESS,
+                        sentAt = stepMessageOutput.stepOutput.sentAt,
+                    ),
                 )
-            )
             val stepCallback = sendMessageStrategy.setTypeOfMessage(nextStep.async).execute(stepMessageOutput)
 
             stepCallback?.let {
@@ -59,30 +59,37 @@ class WorkflowOrchestrator(
         return stepList.sortedBy { it.stepOrder }.firstOrNull { it.status == EventStatus.NOT_STARTED }
     }
 
-    private fun buildNextStep(nextStep: Step, workflow: Workflow): StepMessageOutput {
-        return stepStrategy.findStepUseCaseByEventType(nextStep.eventType).execute(nextStep, workflow)
-    }
+    private fun buildNextStep(
+        nextStep: Step,
+        workflow: Workflow,
+    ): StepMessageOutput = stepStrategy.findStepUseCaseByEventType(nextStep.eventType).execute(nextStep, workflow)
 
-    private fun finishWorkflow(status: EventStatus, workflow: Workflow): Workflow {
+    private fun finishWorkflow(
+        status: EventStatus,
+        workflow: Workflow,
+    ): Workflow {
         workflow.status = status
         return workflowRepository.save(workflow)
     }
 
     private fun buildWorkflowResponse(workflow: Workflow): WorkflowResponse {
-        val workflowResponseHeader = mapOf(
-            "area" to workflow.area
-        )
-        val stepList = stepRepository.findByWorkflowId(workflow.workflowId).map { step ->
-            buildStepList(step)
-        }
-        val workflowResponseBody = WorkflowOutputBody(
-            externalId = workflow.externalId,
-            workflowId = workflow.workflowId,
-            status = workflow.status,
-            stepList = stepList,
-            createdAt = workflow.createdAt,
-            receivedAt = workflow.receivedAt,
-        )
+        val workflowResponseHeader =
+            mapOf(
+                "area" to workflow.area,
+            )
+        val stepList =
+            stepRepository.findByWorkflowId(workflow.workflowId).map { step ->
+                buildStepList(step)
+            }
+        val workflowResponseBody =
+            WorkflowOutputBody(
+                externalId = workflow.externalId,
+                workflowId = workflow.workflowId,
+                status = workflow.status,
+                stepList = stepList,
+                createdAt = workflow.createdAt,
+                receivedAt = workflow.receivedAt,
+            )
         return WorkflowResponse(workflowResponseHeader, workflowResponseBody)
     }
 
@@ -101,7 +108,7 @@ class WorkflowOrchestrator(
             data = stepInformation.inputStep,
             callback = stepInformation.callback,
             createdAt = step.createdAt,
-            receivedAt = stepInformation.callbackAt
+            receivedAt = stepInformation.callbackAt,
         )
     }
 }

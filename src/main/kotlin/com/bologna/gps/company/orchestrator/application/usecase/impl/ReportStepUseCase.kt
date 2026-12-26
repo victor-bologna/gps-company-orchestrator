@@ -14,25 +14,22 @@ import tools.jackson.databind.ObjectMapper
 class ReportStepUseCase(
     stepParameterRepository: StepParameterRepository,
     stepContractRepository: StepContractRepository,
-    objectMapper: ObjectMapper
-): StepExecutionUseCase<ReportInput, ReportAuxiliaryInfo, ReportOutput>(
-    stepParameterRepository = stepParameterRepository,
-    stepContractRepository = stepContractRepository,
-    objectMapper = objectMapper,
-    inputClass = ReportInput::class.java,
-    auxiliaryInfoClass = ReportAuxiliaryInfo::class.java,
-) {
-
-    override fun findStepOperation(eventType: EventType): Boolean {
-        return eventType == EventType.REPORT
-    }
+    objectMapper: ObjectMapper,
+) : StepExecutionUseCase<ReportInput, ReportAuxiliaryInfo, ReportOutput>(
+        stepParameterRepository = stepParameterRepository,
+        stepContractRepository = stepContractRepository,
+        objectMapper = objectMapper,
+        inputClass = ReportInput::class.java,
+        auxiliaryInfoClass = ReportAuxiliaryInfo::class.java,
+    ) {
+    override fun findStepOperation(eventType: EventType): Boolean = eventType == EventType.REPORT
 
     override fun buildDataOutput(
         input: ReportInput,
-        auxiliaryInfo: ReportAuxiliaryInfo
+        auxiliaryInfo: ReportAuxiliaryInfo,
     ): ReportOutput {
         val isHistorical = input.isHistorical ?: auxiliaryInfo.isHistorical
-        val reportType =  input.reportType ?: auxiliaryInfo.reportType
+        val reportType = input.reportType ?: auxiliaryInfo.reportType
         return ReportOutput(
             clientId = input.clientId,
             reportId = input.reportId,
@@ -41,7 +38,7 @@ class ReportStepUseCase(
             driverId = input.driverId,
             period = input.period,
             isHistorical = isHistorical,
-            reportType = reportType
+            reportType = reportType,
         )
     }
 }

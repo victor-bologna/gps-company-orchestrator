@@ -13,40 +13,53 @@ import com.bologna.gps.company.orchestrator.domain.workflow.Workflow
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
-abstract class StepExecutionUseCase <Input, AuxiliaryInfo, Output> (
+abstract class StepExecutionUseCase<Input, AuxiliaryInfo, Output>(
     private val stepParameterRepository: StepParameterRepository,
     private val stepContractRepository: StepContractRepository,
     private val objectMapper: ObjectMapper,
     private val inputClass: Class<Input>,
-    private val auxiliaryInfoClass: Class<AuxiliaryInfo>
+    private val auxiliaryInfoClass: Class<AuxiliaryInfo>,
 ) {
-    fun execute(step: Step, workflow: Workflow): StepMessageOutput {
+    fun execute(
+        step: Step,
+        workflow: Workflow,
+    ): StepMessageOutput {
         val stepContract = stepContractRepository.findByStepId(step.id!!)!!
         val stepParameter = getStepParameter(step, workflow.area)
-        val stepOutput = buildOutputPayload(
-            step = step,
-            workflow = workflow,
-            inputStep = stepContract.inputStep,
-            auxiliaryInfoNode = stepParameter.auxiliaryInfo
-        )
+        val stepOutput =
+            buildOutputPayload(
+                step = step,
+                workflow = workflow,
+                inputStep = stepContract.inputStep,
+                auxiliaryInfoNode = stepParameter.auxiliaryInfo,
+            )
 
         val stepHeader = buildStepHeader(step, workflow)
         return StepMessageOutput(stepOutput, stepHeader)
     }
 
-    private fun getStepParameter(step: Step, area: String): StepParameter = stepParameterRepository.getStepParameter(
-        area = area,
-        eventType = step.eventType,
-        product = step.product,
-        variant = step.variant
-    ) ?: throw StepParameterNotFoundException(
-        area = area,
-        eventType = step.eventType.name,
-        product = step.product,
-        variant = step.variant
-    )
+    private fun getStepParameter(
+        step: Step,
+        area: String,
+    ): StepParameter =
+        stepParameterRepository.getStepParameter(
+            area = area,
+            eventType = step.eventType,
+            product = step.product,
+            variant = step.variant,
+        ) ?: throw StepParameterNotFoundException(
+            area = area,
+            eventType = step.eventType.name,
+            product = step.product,
+            variant = step.variant,
+        )
 
-    private fun buildOutputPayload(step: Step, workflow: Workflow, inputStep: JsonNode, auxiliaryInfoNode: JsonNode): StepOutput {
+    private fun buildOutputPayload(
+        step: Step,
+        workflow: Workflow,
+        inputStep: JsonNode,
+        auxiliaryInfoNode: JsonNode,
+    ): StepOutput {
         val input = objectMapper.treeToValue(inputStep, inputClass)
         val auxiliaryInfo = objectMapper.treeToValue(auxiliaryInfoNode, auxiliaryInfoClass)
         val dataOutput = buildDataOutput(input, auxiliaryInfo)
@@ -58,20 +71,25 @@ abstract class StepExecutionUseCase <Input, AuxiliaryInfo, Output> (
             eventType = step.eventType,
             product = step.product,
             variant = step.variant,
-            dataOutput = objectMapper.valueToTree(dataOutput)
+            dataOutput = objectMapper.valueToTree(dataOutput),
         )
     }
 
-    private fun buildStepHeader(step: Step, workflow: Workflow): StepOutputHeader {
-        return StepOutputHeader(
+    private fun buildStepHeader(
+        step: Step,
+        workflow: Workflow,
+    ): StepOutputHeader =
+        StepOutputHeader(
             area = workflow.area,
             eventType = step.eventType,
             product = step.product,
-            variant = step.variant
+            variant = step.variant,
         )
-    }
 
     abstract fun findStepOperation(eventType: EventType): Boolean
 
-    abstract fun buildDataOutput(input: Input, auxiliaryInfo: AuxiliaryInfo): Output
+    abstract fun buildDataOutput(
+        input: Input,
+        auxiliaryInfo: AuxiliaryInfo,
+    ): Output
 }

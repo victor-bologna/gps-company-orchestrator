@@ -16,7 +16,7 @@ import java.util.UUID
 class StartWorkflowUseCase(
     private val workflowRepository: WorkflowRepository,
     private val stepRepository: StepRepository,
-    private val stepContractRepository: StepContractRepository
+    private val stepContractRepository: StepContractRepository,
 ) {
     fun execute(workflowRequest: WorkflowRequest): Workflow {
         validateWorkflowRequest(workflowRequest)
@@ -32,37 +32,43 @@ class StartWorkflowUseCase(
     }
 
     private fun saveWorkflow(workflowRequest: WorkflowRequest): Workflow {
-        val workflow = Workflow(
-            workflowId = if (workflowRequest.reprocess.not()) workflowRequest.externalId else UUID.randomUUID().toString(),
-            externalId = workflowRequest.externalId,
-            area = workflowRequest.area,
-            status = EventStatus.IN_PROGRESS,
-            createdAt = workflowRequest.createdAt,
-            receivedAt = workflowRequest.receivedAt,
-            updatedAt = workflowRequest.receivedAt,
-        )
+        val workflow =
+            Workflow(
+                workflowId = if (workflowRequest.reprocess.not()) workflowRequest.externalId else UUID.randomUUID().toString(),
+                externalId = workflowRequest.externalId,
+                area = workflowRequest.area,
+                status = EventStatus.IN_PROGRESS,
+                createdAt = workflowRequest.createdAt,
+                receivedAt = workflowRequest.receivedAt,
+                updatedAt = workflowRequest.receivedAt,
+            )
         return workflowRepository.save(workflow)
     }
 
-    private fun saveAllSteps(workflow: Workflow, workflowRequest: WorkflowRequest) {
+    private fun saveAllSteps(
+        workflow: Workflow,
+        workflowRequest: WorkflowRequest,
+    ) {
         workflowRequest.steps.forEach { stepRequest ->
-            var step = Step(
-                workflowId = workflow.workflowId,
-                stepOrder = stepRequest.stepOrder,
-                async = stepRequest.async,
-                eventType = stepRequest.eventType,
-                product = stepRequest.product,
-                variant = stepRequest.variant,
-                status = EventStatus.NOT_STARTED,
-                createdAt = workflowRequest.createdAt,
-                updatedAt = workflowRequest.receivedAt
-            )
+            var step =
+                Step(
+                    workflowId = workflow.workflowId,
+                    stepOrder = stepRequest.stepOrder,
+                    async = stepRequest.async,
+                    eventType = stepRequest.eventType,
+                    product = stepRequest.product,
+                    variant = stepRequest.variant,
+                    status = EventStatus.NOT_STARTED,
+                    createdAt = workflowRequest.createdAt,
+                    updatedAt = workflowRequest.receivedAt,
+                )
             step = stepRepository.save(step)
 
-            val stepContract = StepContract(
-                stepId = step.id!!,
-                inputStep = stepRequest.data,
-            )
+            val stepContract =
+                StepContract(
+                    stepId = step.id!!,
+                    inputStep = stepRequest.data,
+                )
             stepContractRepository.save(stepContract)
         }
     }

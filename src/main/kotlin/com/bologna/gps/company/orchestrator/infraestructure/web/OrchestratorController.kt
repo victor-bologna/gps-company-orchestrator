@@ -16,19 +16,22 @@ import org.springframework.web.bind.annotation.RestController
 @RequestMapping("/v1/orchestrator")
 class OrchestratorController(
     private val startWorkflowUseCase: StartWorkflowUseCase,
-    private val workflowOrchestrator: WorkflowOrchestrator
+    private val workflowOrchestrator: WorkflowOrchestrator,
 ) {
     @PostMapping("/start")
-    fun postStartWorkflow(@RequestBody workflowRequest: WorkflowRequest): ResponseEntity<WorkflowOutputBody> {
+    fun postStartWorkflow(
+        @RequestBody workflowRequest: WorkflowRequest,
+    ): ResponseEntity<WorkflowOutputBody> {
         try {
             val workflow = startWorkflowUseCase.execute(workflowRequest)
 
             val workflowResponse = workflowOrchestrator.execute(workflow)
-            val responseHeaders = HttpHeaders().apply {
-                workflowResponse.workflowOutputHeader.forEach { (key, value) ->
-                    set(key, value)
+            val responseHeaders =
+                HttpHeaders().apply {
+                    workflowResponse.workflowOutputHeader.forEach { (key, value) ->
+                        set(key, value)
+                    }
                 }
-            }
             return ResponseEntity.status(HttpStatus.CREATED).headers(responseHeaders).body(workflowResponse.workflowOutputBody)
         } catch (e: Exception) {
             throw e

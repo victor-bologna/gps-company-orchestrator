@@ -8,11 +8,11 @@ data class TicketInput(
     val amount: BigDecimal,
     val productCode: String,
     val settlementDate: LocalDate,
-    val ticketDate: LocalDate? = null
+    val ticketDate: LocalDate? = null,
 )
 
 data class TicketAuxiliaryInfo(
-    val ticketDate: LocalDate = LocalDate.now()
+    val ticketDate: LocalDate = LocalDate.now(),
 )
 
 data class TicketOutput(
@@ -20,5 +20,5 @@ data class TicketOutput(
     val amount: BigDecimal,
     val productCode: String,
     val settlementDate: LocalDate,
-    val ticketDate: LocalDate
+    val ticketDate: LocalDate,
 )

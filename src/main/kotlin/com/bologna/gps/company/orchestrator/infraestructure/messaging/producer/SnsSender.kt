@@ -9,7 +9,7 @@ import tools.jackson.databind.ObjectMapper
 import java.time.Clock
 
 @Component
-class SnsSender: SendMessage {
+class SnsSender : SendMessage {
     override fun execute(message: StepMessageOutput): StepCallback? {
         // TODO: Implement SNS sending logic here
         return StepCallback(

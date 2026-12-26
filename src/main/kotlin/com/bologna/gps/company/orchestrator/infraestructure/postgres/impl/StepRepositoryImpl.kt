@@ -10,8 +10,8 @@ import tools.jackson.databind.ObjectMapper
 @Repository
 class StepRepositoryImpl(
     private val stepCrudRepository: StepCrudRepository,
-    private val objectMapper: ObjectMapper
-): StepRepository {
+    private val objectMapper: ObjectMapper,
+) : StepRepository {
     override fun save(step: Step): Step {
         val stepEntity = objectMapper.convertValue(step, StepEntity::class.java)
         val savedEntity = stepCrudRepository.save(stepEntity)
