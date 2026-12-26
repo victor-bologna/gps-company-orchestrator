@@ -1,5 +1,7 @@
 package com.bologna.gps.company.orchestrator.infraestructure.web
 
+import com.bologna.annotation.logger.Loggable
+import com.bologna.annotation.logger.enums.LogLevel
 import com.bologna.gps.company.orchestrator.application.orchestrator.WorkflowOrchestrator
 import com.bologna.gps.company.orchestrator.application.usecase.StartWorkflowUseCase
 import com.bologna.gps.company.orchestrator.infraestructure.web.dto.WorkflowOutputBody
@@ -19,6 +21,7 @@ class OrchestratorController(
     private val workflowOrchestrator: WorkflowOrchestrator,
 ) {
     @PostMapping("/start")
+    @Loggable(logLevel = LogLevel.INFO, parameters = ["workflowRequest"])
     fun postStartWorkflow(
         @RequestBody workflowRequest: WorkflowRequest,
     ): ResponseEntity<WorkflowOutputBody> {

@@ -1,5 +1,7 @@
 package com.bologna.gps.company.orchestrator.application.usecase
 
+import com.bologna.annotation.logger.Loggable
+import com.bologna.annotation.logger.enums.LogLevel
 import com.bologna.gps.company.orchestrator.application.contract.callback.StepCallback
 import com.bologna.gps.company.orchestrator.domain.enums.EventStatus
 import com.bologna.gps.company.orchestrator.domain.exceptions.StepAlreadyCompletedException
@@ -18,6 +20,7 @@ class StepCallbackUseCase(
     private val stepContractRepository: StepContractRepository,
     private val objectMapper: ObjectMapper,
 ) {
+    @Loggable(logLevel = LogLevel.DEBUG, parameters = ["stepCallback"])
     fun execute(stepCallback: StepCallback): Step {
         val stepList =
             stepRepository.findByWorkflowId(stepCallback.workflowId).ifEmpty {

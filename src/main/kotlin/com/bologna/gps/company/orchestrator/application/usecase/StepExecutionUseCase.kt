@@ -1,5 +1,7 @@
 package com.bologna.gps.company.orchestrator.application.usecase
 
+import com.bologna.annotation.logger.Loggable
+import com.bologna.annotation.logger.enums.LogLevel
 import com.bologna.gps.company.orchestrator.application.contract.output.StepMessageOutput
 import com.bologna.gps.company.orchestrator.application.contract.output.StepOutput
 import com.bologna.gps.company.orchestrator.application.contract.output.StepOutputHeader
@@ -20,7 +22,8 @@ abstract class StepExecutionUseCase<Input, AuxiliaryInfo, Output>(
     private val inputClass: Class<Input>,
     private val auxiliaryInfoClass: Class<AuxiliaryInfo>,
 ) {
-    fun execute(
+    @Loggable(logLevel = LogLevel.DEBUG, parameters = ["step", "workflow"])
+    open fun execute(
         step: Step,
         workflow: Workflow,
     ): StepMessageOutput {

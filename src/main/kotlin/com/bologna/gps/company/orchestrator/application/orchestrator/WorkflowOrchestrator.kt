@@ -1,5 +1,7 @@
 package com.bologna.gps.company.orchestrator.application.orchestrator
 
+import com.bologna.annotation.logger.Loggable
+import com.bologna.annotation.logger.enums.LogLevel
 import com.bologna.gps.company.orchestrator.application.contract.output.StepMessageOutput
 import com.bologna.gps.company.orchestrator.application.strategy.SendMessageStrategy
 import com.bologna.gps.company.orchestrator.application.strategy.StepStrategy
@@ -25,6 +27,7 @@ class WorkflowOrchestrator(
     private val sendMessageStrategy: SendMessageStrategy,
     private val stepCallbackUseCase: StepCallbackUseCase,
 ) {
+    @Loggable(logLevel = LogLevel.DEBUG, parameters = ["workflow"])
     fun execute(workflow: Workflow): WorkflowResponse {
         val workflow = workflow
         var nextStep = findNextStep(workflow.workflowId)

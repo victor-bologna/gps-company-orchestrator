@@ -1,5 +1,7 @@
 package com.bologna.gps.company.orchestrator.application.usecase
 
+import com.bologna.annotation.logger.Loggable
+import com.bologna.annotation.logger.enums.LogLevel
 import com.bologna.gps.company.orchestrator.domain.enums.EventStatus
 import com.bologna.gps.company.orchestrator.domain.exceptions.WorkflowAlreadyExistsException
 import com.bologna.gps.company.orchestrator.domain.repository.StepContractRepository
@@ -18,6 +20,7 @@ class StartWorkflowUseCase(
     private val stepRepository: StepRepository,
     private val stepContractRepository: StepContractRepository,
 ) {
+    @Loggable(logLevel = LogLevel.DEBUG, parameters = ["workflowRequest"])
     fun execute(workflowRequest: WorkflowRequest): Workflow {
         validateWorkflowRequest(workflowRequest)
         val workflow = saveWorkflow(workflowRequest)
